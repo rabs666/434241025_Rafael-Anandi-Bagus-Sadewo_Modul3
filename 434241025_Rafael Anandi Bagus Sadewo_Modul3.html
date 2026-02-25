@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<link rel="stylesheet" href="style1.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3 Website Form</title>
+</head>
+<body>
+<!-- Konten isinya disini -->
+
+    <section>
+        <div class="container">
+            <h1>FORM PENDAFTARAAN</h1>
+        <!-- Form pendaftaran -->
+         <form id="myForm">
+
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan Nama Lengkap" required>
+            </div>
+
+            <div class ="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Masukkan Email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="umur">Umur:</label>
+                <input type="number" id="umur" placeholder="Masukkan Umur" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pesan">Pesan:</label>
+                <textarea id="pesan" placeholder="Masukkan Pesan" required></textarea>
+            </div>
+
+            <button type="submit">Submit</button>
+
+         </form>
+
+        <!-- Hasil Area -->
+         <div id="hasil" class="hasil-box" style="display:none;">
+                <h2>Hasil Pendaftaran:</h2>
+                <p id="hasilNama"></p>
+                <p id="hasilEmail"></p>
+                <p id="hasilUmur"></p>
+                <p id="hasilPesan"></p>
+         </div>
+        </div>
+    </section>
+    
+
+<script>
+    // JavaScript untuk validasi form
+document.getElementById('myForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // buat cegah halaaman reload saat submit
+
+    // Ambil nilai input
+    const nama = document.getElementById('nama').value;
+    const email = document.getElementById('email').value;
+    const umur = document.getElementById('umur').value;
+    const pesan = document.getElementById('pesan').value;
+
+    //tampilan hasil
+    document.getElementById('hasilNama').textContent = 'Nama : ' + nama;
+    document.getElementById('hasilEmail').textContent = 'Email : ' + email;
+    document.getElementById('hasilUmur').textContent = 'Umur : ' + umur + ' tahun';
+    document.getElementById('hasilPesan').textContent = 'Pesan : ' + pesan;
+
+    // haisl ditampiilin
+    document.getElementById('hasil').style.display = 'block';
+});
+</script>
+</body>
+</html>
